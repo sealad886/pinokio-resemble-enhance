@@ -99,6 +99,22 @@
       "when": "{{exists('app/resemble-enhance/resemble_enhance')}}",
       "method": "fs.copy",
       "params": {
+        "src": "patches/resemble_enhance/hparams.py",
+        "dest": "app/resemble-enhance/resemble_enhance/hparams.py"
+      }
+    },
+    {
+      "when": "{{exists('app/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
+        "src": "patches/resemble_enhance/hparams.py",
+        "dest": "app/resemble_enhance/hparams.py"
+      }
+    },
+    {
+      "when": "{{exists('app/resemble-enhance/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
         "src": "patches/resemble_enhance/enhancer/enhancer.py",
         "dest": "app/resemble-enhance/resemble_enhance/enhancer/enhancer.py"
       }
@@ -144,6 +160,22 @@
       }
     },
     {
+      "when": "{{exists('app/resemble-enhance/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
+        "src": "patches/requirements-inference.txt",
+        "dest": "app/resemble-enhance/requirements-inference.txt"
+      }
+    },
+    {
+      "when": "{{exists('app/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
+        "src": "patches/requirements-inference.txt",
+        "dest": "app/requirements-inference.txt"
+      }
+    },
+    {
       "method": "script.start",
       "params": {
         "uri": "torch.js",
@@ -159,8 +191,8 @@
         "venv": "env",
         "path": "app",
         "message": [
-          "{{exists('resemble-enhance/requirements.txt') ? 'cd resemble-enhance && uv pip install -r requirements.txt gradio' : (exists('requirements.txt') ? 'uv pip install -r requirements.txt gradio' : 'uv pip install torch torchaudio librosa scipy rich pandas deepspeed gradio')}}",
-          "{{(exists('resemble-enhance/pyproject.toml') || exists('resemble-enhance/setup.py')) ? 'cd resemble-enhance && uv pip install -e .' : ((exists('pyproject.toml') || exists('setup.py')) ? 'uv pip install -e .' : 'echo Skipping editable install (no pyproject.toml/setup.py found)')}}"
+          "{{exists('resemble-enhance/requirements-inference.txt') ? 'cd resemble-enhance && uv pip install -r requirements-inference.txt' : (exists('requirements-inference.txt') ? 'uv pip install -r requirements-inference.txt' : 'uv pip install torch torchaudio librosa scipy rich pandas gradio')}}",
+          "{{(exists('resemble-enhance/pyproject.toml') || exists('resemble-enhance/setup.py')) ? 'cd resemble-enhance && uv pip install -e . --no-deps' : ((exists('pyproject.toml') || exists('setup.py')) ? 'uv pip install -e . --no-deps' : 'echo Skipping editable install (no pyproject.toml/setup.py found)')}}"
         ]
       }
     }
