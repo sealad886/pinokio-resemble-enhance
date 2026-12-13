@@ -91,6 +91,22 @@
       "when": "{{exists('app/resemble-enhance/resemble_enhance')}}",
       "method": "fs.copy",
       "params": {
+        "src": "patches/resemble_enhance/hparams.py",
+        "dest": "app/resemble-enhance/resemble_enhance/hparams.py"
+      }
+    },
+    {
+      "when": "{{exists('app/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
+        "src": "patches/resemble_enhance/hparams.py",
+        "dest": "app/resemble_enhance/hparams.py"
+      }
+    },
+    {
+      "when": "{{exists('app/resemble-enhance/resemble_enhance')}}",
+      "method": "fs.copy",
+      "params": {
         "src": "patches/resemble_enhance/enhancer/enhancer.py",
         "dest": "app/resemble-enhance/resemble_enhance/enhancer/enhancer.py"
       }
